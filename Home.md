@@ -20,10 +20,10 @@ Actions describe the work that needs to be performed. The following conventions 
 
 `ChangeProductPrice` - A method for modifying the price of a specific product
 
-`NavigateToProductsPage` - A link that routes to the Products page
+`NavigateToProductsPage` - A link that routes to the Products page (WebUI)
 
 The above action titles are pretty descriptive, but even more specificity enhances our ability to automate action functionality:
 
 `SetProductStatusToOutOfStock` - Scopes changes on a product's status attribute to "out of stock"
 
-`NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page
+`NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
