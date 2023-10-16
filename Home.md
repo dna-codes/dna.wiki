@@ -5,9 +5,35 @@ It may be best described as Specification-as-Code. Engineering teams define a sp
 1. **Schema Drift** - Disparate schemas across microservices, front and back end, or tech stacks.
 2. **Language/Framework Lock-in** - Legacy systems that scatter/hide operational logic in code, preventing organizations from easily transitioning to new technologies.
 
+## Genome
+A "genome" is the full set of instructions (DNA) for an application. It includes these top-level objects:
+* **Domain** - The objects, logic and rules for the business domain
+* **Application** - Details about the application, including UI, API, and Database concerns
+* **Infrastructure** - The specifics on running the application, CI/CD pipelines, and deployment environments
+
+### Basic Structure
+Most applications have a basic structure like the (web app) example below.
+```yaml
+Genome:
+  Domain:
+  Application:
+    WebUI:
+      Routes: { Path, Type, Title }
+      Layouts: { Pages, Partials, Templates }
+    API:
+    Storage:
+  Infrastructure:
+```
+
 ## Schemas
 
 ### Dates & Times
+```yaml
+DateField:
+  Type: string
+  Format: date
+```
+
 ```json
 "date_field": {
   "type": "string",
@@ -27,3 +53,7 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 `SetProductStatusToOutOfStock` - Scopes changes on a product's status attribute to "out of stock"
 
 `NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
+
+## Adapters
+DNA is obviously written in JSON/YAML, so we need adapters for programming languages and frameworks. Here are some community adapters for turning DNA into applications:
+* [rails_dna](#)
