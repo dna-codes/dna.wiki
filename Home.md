@@ -57,3 +57,16 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 ## Adapters
 DNA is obviously written in JSON/YAML, so we need adapters for programming languages and frameworks. Here are some community adapters for turning DNA into applications:
 * [rails_dna](#)
+
+## Policies
+```yaml
+# Give engineering admins ability to manage EC2 instances on Dev account
+Rule: Permit
+Principal: Role::Engineering::Admin
+Action: ["Create", "Read", "Update", "Delete"]
+Resource: AWS::Service::EC2::Instance
+When:
+  Resource: AWS::Account
+  Operator: Equals
+  Value: 1055599884 # Dev account
+```
