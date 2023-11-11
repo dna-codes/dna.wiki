@@ -175,10 +175,17 @@ class Entree < ApplicationRecord
 end
 ```
 
-
 ## Application
-    WebUI:
-      Routes: { Path, Type, Title }
-      Layouts: { Pages, Partials, Templates }
-    API:
-    Storage:
+```yaml
+WebUI:
+  Routes: { Path, Type, Title }
+  Layouts: { Pages, Partials, Templates }
+API:
+Storage:
+```
+
+## Infrastructure
+The infrastructure piece of DNA contains the following:
+* Environments
+* Services
+* Configuration
