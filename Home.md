@@ -70,3 +70,12 @@ When:
   Operator: Equals
   Value: 1055599884 # Dev account
 ```
+
+## Logic
+We need a way to standardize logic in a way that can be imported into various contexts in a reliable way. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
+
+A great example is what we might call The Sonic Problem. The drive-in restaurant once offered "half price burgers on Tuesday nights through the mobile app." This promotional offer offers layers of business and technical complexity:
+1. **Half price** - Half of what price? We could assume half of the standard price, but is that different in each state?
+2. **Burger** - What is a burger versus a sandwich? Does this apply to meals or only entrees?
+3. **Tuesday night** - What is meant by "night" (after 5pm)? When does "night" end? Is this between 5pm and close (10/11pm) local time? 
+4. **Mobile app** - Will the mobile app have a local (to the device) copy of the pricing logic? The API should be the authority (to avoid spoofs from the web app), but how can we distinguish where the request is coming from?
