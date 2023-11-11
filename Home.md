@@ -1,48 +1,84 @@
 # Declarative Notation for Applications (DNA)
 In the human body, DNA functions as a set of instructions for development and functioning. This project aims to do the same for software applications.
 
-It may be best described as Specification-as-Code. Engineering teams define a specification (written in JSON/YAML) that can be imported into almost any programming environment. Here are the problems it aims to solve:
+It may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define a specification (written in JSON/YAML) that can be imported into almost any programming environment. Here are the problems it aims to solve:
 1. **Schema Drift** - Disparate schemas across microservices, front and back end, or tech stacks.
 2. **Language/Framework Lock-in** - Legacy systems that scatter/hide operational logic in code, preventing organizations from easily transitioning to new technologies.
+3. 
 
-## Genome
-A "genome" is the full set of instructions (DNA) for an application. It includes these top-level objects:
+## DNA
+DNA, as expressed in a JSON/YAML file, includes these top-level objects:
+* **Config** - Describes high-level configuration, like Adapters and Specifications
 * **Domain** - The objects, logic and rules for the business domain
 * **Application** - Details about the application, including UI, API, and Database concerns
 * **Infrastructure** - The specifics on running the application, CI/CD pipelines, and deployment environments
 
 ### Basic Structure
-Most applications have a basic structure like the (web app) example below.
+Those objects are expressed in a basic structure.
 ```yaml
-Genome:
+DNA:
+  Config: {}
+  Domain: {}
+  Application: {}
+  Infrastructure: {}
+```
+
+## Config
+The top-level `Config` object defines any configuration needed across `Domain`, `Application`, and `Infrastructure`. That includes the following:
+* Specifications
+* Adapters
+* [Other]
+
+### Specifications
+Although DNA has its own notation, oftentimes engineering teams have standardized on other specifications, like JSON Schema (for expressing schemas), OpenAPI (APIs), or AWS CloudFormation (infrastructure). So long as a specification can be represented in JSON/YAML, it can be leveraged in DNA code.
+
+```yaml
+DNA:
+  Config:
+    Specs:
+      - Scope: Domain::Schemas
+        Name: JSONSchema::2020-12 # Specific draft version
   Domain:
-  Application:
-    WebUI:
-      Routes: { Path, Type, Title }
-      Layouts: { Pages, Partials, Templates }
-    API:
-    Storage:
-  Infrastructure:
-```
+    Schemas:
+      # JSON Schema definitions
+``` 
 
-## Schemas
+### Adapters
+DNA is obviously written in JSON/YAML, so we need adapters for programming languages and frameworks. Here are some community adapters for turning DNA into applications:
+* [rails_dna](#)
 
-### Dates & Times
 ```yaml
-DateField:
-  Type: string
-  Format: date
-```
+DNA:
+  Config:
+    Adapters:
+      - Scope: Application::FullStack
+        Name: Rails::7.1.0
+  Application:
+    FullStack:
+      # WebUI and API will defer to Rails
+    Storage:
+      Adapter: PostgreSQL::16.0
+``` 
 
-```json
-"date_field": {
-  "type": "string",
-  "format": "date"
-}
-```
+## Domain
+The Domain is arguably the most important part of DNA. It describes the operation domain that applications are meant to support. It is made up of the following:
+* Objects
+* Properties
+* Schemas
+* Actions
+* Policies
+
+### Objects
+Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). 
+
+### Properties
+A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. 
+
+### Schemas
+A schema is a unique combination of Objects and Properties. Schemas are typically used (in their serialized forms) in APIs and Events.
 
 ### Actions
-Actions describe the work that needs to be performed. The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
+Actions describe the work that needs to be performed. They are driven by verbs. The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
 
 `ChangeProductPrice` - A method for modifying the price of a specific product
 
@@ -54,11 +90,7 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 
 `NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
 
-## Adapters
-DNA is obviously written in JSON/YAML, so we need adapters for programming languages and frameworks. Here are some community adapters for turning DNA into applications:
-* [rails_dna](#)
-
-## Policies
+### Policies
 ```yaml
 # Give engineering admins ability to manage EC2 instances on Dev account
 Rule: Permit
@@ -71,7 +103,7 @@ When:
   Value: 1055599884 # Dev account
 ```
 
-## Logic
+### Logic
 We need a way to standardize logic in a way that can be imported into various contexts in a reliable way. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
 ### Example: The Sonic Problem
@@ -142,3 +174,11 @@ class Entree < ApplicationRecord
   # the price setter method is available through the mixin
 end
 ```
+
+
+## Application
+    WebUI:
+      Routes: { Path, Type, Title }
+      Layouts: { Pages, Partials, Templates }
+    API:
+    Storage:
