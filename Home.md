@@ -74,8 +74,67 @@ When:
 ## Logic
 We need a way to standardize logic in a way that can be imported into various contexts in a reliable way. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
+### Example: The Sonic Problem
 A great example is what we might call The Sonic Problem. The drive-in restaurant once offered "half price burgers on Tuesday nights through the mobile app." This promotional offer offers layers of business and technical complexity:
 1. **Half price** - Half of what price? We could assume half of the standard price, but is that different in each state?
 2. **Burger** - What is a burger versus a sandwich? Does this apply to meals or only entrees?
 3. **Tuesday night** - What is meant by "night" (after 5pm)? When does "night" end? Is this between 5pm and close (10/11pm) local time? 
 4. **Mobile app** - Will the mobile app have a local (to the device) copy of the pricing logic? The API should be the authority (to avoid spoofs from the web app), but how can we distinguish where the request is coming from?
+
+Let's say that Sonic has a Ruby/Rails API, a JavaScript-based Web UI, and Android (Java) and iOS (Swift) mobile apps. Here's what a typical implementation might look like in the API:
+
+```ruby
+# assuming standard_price already set and the context object comes from request params
+class Entree < ApplicationRecord
+  def price=(context)
+    if self.type == "burger" && context.source_type == "mobile" && context.local_time.hour >= 17 context.local_time.hour <= 23
+      standard_price * 0.5
+    else
+      standard_price
+    end
+  end
+end
+```
+**Problems with this approach**
+
+1. This logic is only in Ruby. We might need to duplicate this logic in a Java (Android), iOS (Swift), and to a limited degree, the Web UI (JavaScript). The likelihood of that logic getting out of sync is pretty high.
+2. As pricing logic scales or as new promotions come and go, this logic will become a giant mess. *Note: To make this logic really dynamic, you'd want pricing to be database-driven. For the sake of discussion, we're limiting this to the context of a code-oriented solution.*
+
+**DNA Logic**
+```yaml
+# assumes DNA::Domain::Objects namespace
+Entree:
+  Properties: {...}
+  Actions:
+    SetPrice:
+      Property: Price
+      Operation: SetPropertyValue   # a standard operator
+      With: ContextObject
+      Value:
+        - If:
+            And:
+              - Expression: EntreeType == "Burger"
+              - Expression: ContextObject.SourceType == "Mobile"
+              - Expression: ContextObject.LocalTime.Hour >= 17
+              - LessThanOrEquals:
+                  Left: ContextObject.LocalTime.Hour
+                  Right: 23
+          Then: StandardPrice * 0.5
+          Else: StandardPrice
+
+```
+You may notice the conditions are a mixture of expressions (more concise) and standard notation (more precise and flexible). 
+
+If the Ruby/Rails API were to utilize this definition (as a Rails concern, a type of mixin), here's what happens:
+* `Actions` generate Ruby object instance methods
+* `SetPrice` is an easy way to reference the action--it's just a name
+* `Property` will determine the actual name of the method (`price`)
+* `With` represents arguments passed in (`context`)
+* `SetPropertyValue` indicates its a setter (`price=()`)
+* `Value` evaluates and returns a value
+
+```ruby
+class Entree < ApplicationRecord
+  include DNA::Domain::Objects::Entree
+end
+```
