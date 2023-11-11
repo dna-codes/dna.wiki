@@ -125,7 +125,7 @@ Entree:
 ```
 You may notice the conditions are a mixture of expressions (more concise) and standard notation (more precise and flexible). 
 
-If the Ruby/Rails API were to utilize this definition (as a Rails concern, a type of mixin), here's what happens:
+From here, if we wanted the Ruby on Rails API to utilize these instructions, we could have the DNA engine generate methods based on the following:
 * `Actions` generate Ruby object instance methods
 * `SetPrice` is an easy way to reference the action--it's just a name
 * `Property` will determine the actual name of the method (`price`)
@@ -133,8 +133,12 @@ If the Ruby/Rails API were to utilize this definition (as a Rails concern, a typ
 * `SetPropertyValue` indicates its a setter (`price=()`)
 * `Value` evaluates and returns a value
 
+The end result could either be generated code or something like a mixin (Rails concern). The former would look just like the `Entree` code above, with the `price` setter method in the source code. The latter would abstract away the `price` method.
+
 ```ruby
 class Entree < ApplicationRecord
   include DNA::Domain::Objects::Entree
+
+  # the price setter method is available through the mixin
 end
 ```
