@@ -77,6 +77,7 @@ The Domain is arguably the most important part of DNA. It describes the operatio
 * Schemas
 * Actions
 * Policies
+* Logic
 
 ### Objects
 Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). 
