@@ -114,7 +114,7 @@ When:
 ```
 
 ### Logic
-We need a way to standardize logic in a way that can be imported into various contexts in a reliable way. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
+We need to be able to standardize logic in a way that can be reliably imported into various contexts. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
 ### Example: The Sonic Problem
 A great example is what we might call The Sonic Problem. The drive-in restaurant once offered "half price burgers on Tuesday nights through the mobile app." This promotional offer offers layers of business and technical complexity:
