@@ -89,7 +89,13 @@ A `Property`, also referred to as "attribute" or "field" in various languages/fr
 A schema is a unique combination of Objects and Properties. Schemas are typically used (in their serialized forms) in APIs and Events.
 
 ### Actions
-Actions describe the work that needs to be performed. They are driven by verbs. The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
+Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
+* **Module** - A collection of actions but no instances
+* **Class** - Like a module (has actions) but can also generate actions on instances
+* **Instance** - Actions for an instance of an object
+
+#### Conventions
+The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
 
 `ChangeProductPrice` - A method for modifying the price of a specific product
 
