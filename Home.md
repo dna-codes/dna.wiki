@@ -120,6 +120,13 @@ When:
   Value: 1055599884 # Dev account
 ```
 
+#### Access Controls
+Need to support the following:
+* Platform Access - Is this user blocked from the platform entirely or can they access it? (IdP-level and/or VPC/firewall check)
+* Service/App Basic Access - Is this user allowed to access this service/application, like the Product Catalog, Shipping Admin Site, etc.? (Service-App level check or one level upstream, RBAC)
+* Service/App Capabilities - What exactly is the user allowed to do once inside of the Product Catalog or Shipping Admin Site? (App-level check, ABAC)
+* Data Access - Can a user access all data on a resource, only the data it owns, etc.? (App-level check, ReBAC)
+
 ### Logic
 We need to be able to standardize logic in a way that can be reliably imported into various contexts. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
