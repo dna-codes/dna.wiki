@@ -33,13 +33,14 @@ DNA:
   Infrastructure: {}
 ```
 
-## Config
+## Specification
+### Config
 The top-level `Config` object defines any configuration needed across `Domain`, `Application`, and `Infrastructure`. That includes the following:
 * Specifications
 * Adapters
 * [Other]
 
-### Specifications
+#### Specifications
 Although DNA has its own notation, oftentimes engineering teams have standardized on other specifications, like JSON Schema (for expressing schemas), OpenAPI (APIs), or AWS CloudFormation (infrastructure). So long as a specification can be represented in JSON/YAML, it can be leveraged in DNA code.
 
 ```yaml
@@ -53,7 +54,7 @@ DNA:
       # JSON Schema definitions
 ``` 
 
-### Adapters
+#### Adapters
 DNA is obviously written in JSON/YAML, so we need adapters for programming languages and frameworks. Here are some community adapters for turning DNA into applications:
 * [rails_dna](#)
 
@@ -70,7 +71,7 @@ DNA:
       Adapter: PostgreSQL::16.0
 ``` 
 
-## Domain
+### Domain
 The Domain is arguably the most important part of DNA. It describes the operation domain that applications are meant to support. It is made up of the following:
 * Objects
 * Properties
@@ -79,22 +80,22 @@ The Domain is arguably the most important part of DNA. It describes the operatio
 * Policies
 * Logic
 
-### Objects
+#### Objects
 Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). 
 
-### Properties
+#### Properties
 A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. 
 
-### Schemas
+#### Schemas
 A schema is a unique combination of Objects and Properties. Schemas are typically used (in their serialized forms) in APIs and Events.
 
-### Actions
+#### Actions
 Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
 * **Module** - A collection of actions but no instances
 * **Class** - Like a module (has actions) but can also generate actions on instances
 * **Instance** - Actions for an instance of an object
 
-#### Conventions
+##### Conventions
 The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
 
 `ChangeProductPrice` - A method for modifying the price of a specific product
@@ -107,7 +108,7 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 
 `NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
 
-### Policies
+#### Policies
 ```yaml
 # Give engineering admins ability to manage EC2 instances on Dev account
 Rule: Permit
@@ -120,17 +121,17 @@ When:
   Value: 1055599884 # Dev account
 ```
 
-#### Access Controls
+##### Access Controls
 Need to support the following:
 * Platform Access - Is this user blocked from the platform entirely or can they access it? (IdP-level and/or VPC/firewall check)
 * Service/App Basic Access - Is this user allowed to access this service/application, like the Product Catalog, Shipping Admin Site, etc.? (Service-App level check or one level upstream, RBAC)
 * Service/App Capabilities - What exactly is the user allowed to do once inside of the Product Catalog or Shipping Admin Site? (App-level check, ABAC)
 * Data Access - Can a user access all data on a resource, only the data it owns, etc.? (App-level check, ReBAC)
 
-### Logic
+#### Logic
 We need to be able to standardize logic in a way that can be reliably imported into various contexts. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
-### Example: The Sonic Problem
+#### Example: The Sonic Problem
 A great example is what we might call The Sonic Problem. The drive-in restaurant once offered "half price burgers on Tuesday nights through the mobile app." This promotional offer offers layers of business and technical complexity:
 1. **Half price** - Half of what price? We could assume half of the standard price, but is that different in each state?
 2. **Burger** - What is a burger versus a sandwich? Does this apply to meals or only entrees?
@@ -199,7 +200,7 @@ class Entree < ApplicationRecord
 end
 ```
 
-## Application
+### Application
 ```yaml
 WebUI:
   Routes: { Path, Type, Title }
@@ -208,8 +209,46 @@ API:
 Storage:
 ```
 
-## Infrastructure
+### Infrastructure
 The infrastructure piece of DNA contains the following:
 * Environments
 * Services
 * Configuration
+
+## Usage
+
+### Process
+Let's imagine that we'd like to create a simple server-side rendered full stack application with a product catalog, search filters, and product detail. We want it to leverage terraform IaC and have two environments, local and production (deployed on Heroku).
+
+Here is an outline of the steps we might take in composing this application:
+1. Create a new Application, title it "Product Catalog"
+2. Create a basic "Product" object schema
+3. Create domain operations on "Product"
+4. Create storage, API, and UI operations for "Product"
+5. Create a local and production environment
+
+```yaml
+Genome:
+  Config:
+    Specification:
+      Domain: DNA::Domain
+        Objects: JSONSchema::2020-12
+      API: OpenAPI::3.1.0
+      Infrastructure: Terraform # or Pulumi?
+  Domain:
+    Objects: # uses/expects JSONSchema::2020-12
+  Application:
+    Config:
+      Routes: { Path, Type, Title }
+    WebUI:
+      Layouts: { Pages, Partials, Templates }
+      Actions:
+        NavigateTo: # effectively links
+    API: # uses/expects OpenAPI::3.1.0
+      /products:
+        get:
+          description: Returns all products
+          responses: # API responses
+    Storage: { Relational, Document, KeyValue, Column, Graph }
+  Infrastructure:
+```
