@@ -127,7 +127,21 @@ Article:
 ```
 
 #### Schemas
-A schema is a unique combination of Objects and Properties. Schemas are typically used (in their serialized forms) in APIs and Events.
+Schemas are typically used (in their serialized forms) in APIs and Events, and they are unique combination of objects and properties. Property definitions within them can be in basic or full form.
+
+```yaml
+Schema:
+  Name: ArticlePublished
+  Version: 1.0
+  Properties:
+    Title!: String
+    DatePublished: Date
+    Authors: [Author]
+  Objects:
+    Author:
+      Id!: Integer
+      Name!: String
+```
 
 #### Actions
 Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
