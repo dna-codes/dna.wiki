@@ -115,7 +115,7 @@ Title:
     AllowedCharacters: /regex/
 ```
 
-Given the `Article` object, here it is with properties (in basic form):
+Given the `Article` object, here is an example with properties (in basic form):
 
 ```yaml
 Article:
