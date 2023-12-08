@@ -81,10 +81,50 @@ The Domain is arguably the most important part of DNA. It describes the operatio
 * Logic
 
 #### Objects
-Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). 
+Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). Objects on their own are quite simple, as they are often used as a parent or grouping mechanism for Properties. 
+
+Here's a simple example of an `Article` with a description:
+```yaml
+Article:
+  Description: A blog post
+  Properties: ...
+```
 
 #### Properties
-A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. 
+A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties can be expressed in two forms: basic and full. 
+
+##### Basic Form
+Basic form looks a lot like GraphQL or TypeScript, encapsulating the property name, the data type, and required/optional in one line:
+
+```yaml
+Title!: String
+Description?: String
+DatePublished: Date
+```
+
+##### Full Form
+Full form extends property definitions to include a description, format, and constraints
+
+```yaml
+Title:
+  DataType: String
+  Required: True
+  Description: The title of an article
+  Constraints:
+    MaxCharacters: 25
+    AllowedCharacters: /regex/
+```
+
+Given the `Article` object, here it is with properties (in basic form):
+
+```yaml
+Article:
+  Description: A blog post
+  Properties:
+    Title!: String
+    Description?: String
+    DatePublished: Date
+```
 
 #### Schemas
 A schema is a unique combination of Objects and Properties. Schemas are typically used (in their serialized forms) in APIs and Events.
