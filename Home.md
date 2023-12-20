@@ -213,25 +213,27 @@ end
 
 **DNA Logic**
 ```yaml
-# assumes DNA::Domain::Objects namespace
-Entree:
-  Properties: {...}
-  Actions:
-    SetPrice:
-      Property: Price
-      Operation: SetPropertyValue   # a standard operator
-      With: ContextObject
-      Value:
-        - If:
-            And:
-              - Expression: EntreeType == "Burger"
-              - Expression: ContextObject.SourceType == "Mobile"
-              - Expression: ContextObject.LocalTime.Hour >= 17
-              - LessThanOrEquals:
-                  Left: ContextObject.LocalTime.Hour
-                  Right: 23
-          Then: StandardPrice * 0.5
-          Else: StandardPrice
+# assumes DNA::Domain namespace
+Actions:
+  SetPrice:
+    With:
+      - Name: EntreeType
+        DataType: String
+      - Name: SourceType
+        DataType: String
+      - Name: LocalTime
+        DataType: DateTime
+    Value:
+      - If:
+          And:
+            - Expression: EntreeType == "Burger"
+            - Expression: SourceType == "Mobile"
+            - Expression: LocalTime.Hour >= 17
+            - LessThanOrEquals:
+                Left: ContextObject.LocalTime.Hour
+                Right: 23
+        Then: StandardPrice * 0.5
+        Else: StandardPrice
 
 ```
 You may notice the conditions are a mixture of expressions (more concise) and standard notation (more precise and flexible). 
