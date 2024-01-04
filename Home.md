@@ -299,11 +299,8 @@ Just for clarification, an item can never have its Quality increase above 50, ho
 legendary item and as such its Quality is 80 and it never alters.
 ```
 
-There's a number of ways to express the kata in a DNA spec. It's tempting to center the logic around the SellIn and Quantity functions, but it's more in line with the instructions--and easier on the brain--to orient around product name.
-
-```yaml
-
-```
+There's a number of ways to express the kata in a DNA spec...
+TODO: Describe Gilded Rose in YAML
 
 ### Application
 ```yaml
