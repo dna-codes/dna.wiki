@@ -13,7 +13,7 @@ DNA:
 ```
 
 # Introduction
-DNA may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define business and application logic in a specification (written in JSON/YAML) that can be imported into almost any programming environment. 
+DNA may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define business and application logic in a specification (written in JSON/YAML) that can be imported into almost any programming environment. DNA can be used in traditional contexts and is apt for the emerging Generative AI space as well.
 
 ![How DNA Works](https://dna.codes/assets/dna-flow-bc1a3d6feb09e3a57f5c96f64a9ec2ecaa2f4325a3876bfcc8d2b7f5ccb0f787.png)
 
