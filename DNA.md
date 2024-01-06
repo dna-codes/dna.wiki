@@ -1,6 +1,8 @@
 # Declarative Notation for Applications (DNA)
 In the human body, DNA functions as a set of instructions for development and functioning. This project aims to do the same for software applications. Declarative Notation for Applications (DNA) is designed to be a set of _portable, language-agnostic, structured set of instructions_ for building software.
 
+Here's a small snippet describing a Product object in an ecommerce context:
+
 ```yaml
 DNA:
   Objects:
