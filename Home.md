@@ -19,62 +19,11 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 2. **Lasting Legacy** - With business logic in standardized DNA specs that are independent of any technical solution, there's no more lock-in to legacy applications.
 3. **AI Assist** - Generation of code, documentation, tests, and even full-blown applications are possible with the guidance and standardization of a DNA spec.
 
-### Basic Structure
-DNA, as expressed in a JSON/YAML file, includes these top-level objects:
-* **Config** - Describes high-level configuration, like Adapters and Specifications
-* **Domain** - The objects, logic and rules for the business domain
-* **Application** - Details about the application, including UI, API, and Database concerns
-* **Infrastructure** - The specifics on running the application, CI/CD pipelines, and deployment environments
-
-Those objects are expressed in a basic structure.
-```yaml
-DNA:
-  Config: {...}
-  Domain: {...}
-  Application: {...}
-  Infrastructure: {...}
-```
-
-## Specification
-### Config
-The top-level `Config` object defines any configuration needed across `Domain`, `Application`, and `Infrastructure`. That includes the following:
-* Specifications
-* Adapters
-* [Other]
-
-#### Specifications
-Although DNA has its own notation, oftentimes engineering teams have standardized on other specifications, like JSON Schema (for expressing schemas), OpenAPI (APIs), or AWS CloudFormation (infrastructure). So long as a specification can be represented in JSON/YAML, it can be leveraged in DNA code.
-
-```yaml
-DNA:
-  Config:
-    Specs:
-      - Scope: Domain::Schemas
-        Name: JSONSchema::2020-12 # Specific draft version
-  Domain:
-    Schemas:
-      # JSON Schema definitions
-``` 
-
-#### Adapters
-DNA is obviously written in JSON/YAML, so we need adapters for programming languages and frameworks. Here are some community adapters for turning DNA into applications:
-* [rails_dna](#)
-
-```yaml
-DNA:
-  Config:
-    Adapters:
-      - Scope: Application::FullStack
-        Name: Rails::7.1.0
-  Application:
-    FullStack:
-      # WebUI and API will defer to Rails
-    Storage:
-      Adapter: PostgreSQL::16.0
-``` 
+### Scope
+At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
 
 ### Domain
-The Domain is arguably the most important part of DNA. It describes the operation domain that applications are meant to support. It is made up of the following:
+DNA aims to describe the business domain that applications support. It is made up of the following:
 * Objects
 * Properties
 * Schemas
@@ -303,56 +252,3 @@ legendary item and as such its Quality is 80 and it never alters.
 
 There's a number of ways to express the kata in a DNA spec...
 TODO: Describe Gilded Rose in YAML
-
-### Application
-```yaml
-WebUI:
-  Routes: { Path, Type, Title }
-  Layouts: { Pages, Partials, Templates }
-API:
-Storage:
-```
-
-### Infrastructure
-The infrastructure piece of DNA contains the following:
-* Environments
-* Services
-* Configuration
-
-## Usage
-
-### Process
-Let's imagine that we'd like to create a simple server-side rendered full stack application with a product catalog, search filters, and product detail. We want it to leverage terraform IaC and have two environments, local and production (deployed on Heroku).
-
-Here is an outline of the steps we might take in composing this application:
-1. Create a new Application, title it "Product Catalog"
-2. Create a basic "Product" object schema
-3. Create domain operations on "Product"
-4. Create storage, API, and UI operations for "Product"
-5. Create a local and production environment
-
-```yaml
-Genome:
-  Config:
-    Specification:
-      Domain: DNA::Domain
-        Objects: JSONSchema::2020-12
-      API: OpenAPI::3.1.0
-      Infrastructure: Terraform # or Pulumi?
-  Domain:
-    Objects: # uses/expects JSONSchema::2020-12
-  Application:
-    Config:
-      Routes: { Path, Type, Title }
-    WebUI:
-      Layouts: { Pages, Partials, Templates }
-      Actions:
-        NavigateTo: # effectively links
-    API: # uses/expects OpenAPI::3.1.0
-      /products:
-        get:
-          description: Returns all products
-          responses: # API responses
-    Storage: { Relational, Document, KeyValue, Column, Graph }
-  Infrastructure:
-```
