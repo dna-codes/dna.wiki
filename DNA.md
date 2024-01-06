@@ -22,7 +22,7 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 ## Scope
 At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
 
-## Domain
+# Domain
 DNA aims to describe the business domain that applications support. It is made up of the following:
 * Objects
 * Properties
@@ -31,7 +31,7 @@ DNA aims to describe the business domain that applications support. It is made u
 * Policies
 * Logic
 
-### Objects
+## Objects
 Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). Objects on their own are quite simple, as they are often used as a parent or grouping mechanism for Properties. 
 
 Here's a simple example of an `Article` with a description:
@@ -41,10 +41,10 @@ Article:
   Properties: ...
 ```
 
-### Properties
+## Properties
 A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties can be expressed in two forms: basic and full. 
 
-#### Basic Form
+### Basic Form
 Basic form looks a lot like GraphQL or TypeScript, encapsulating the property name, the data type, and required/optional in one line:
 
 ```yaml
@@ -53,7 +53,7 @@ Description?: String
 DatePublished: Date
 ```
 
-#### Full Form
+### Full Form
 Full form extends property definitions to include a description, format, and constraints
 
 ```yaml
@@ -77,7 +77,7 @@ Article:
     DatePublished: Date
 ```
 
-### Schemas
+## Schemas
 Schemas are typically used (in their serialized forms) in APIs and Events, and they are unique combination of objects and properties. Property definitions within them can be in basic or full form.
 
 ```yaml
@@ -94,7 +94,7 @@ Schema:
       Name!: String
 ```
 
-### Policies
+## Policies
 ```yaml
 # Give engineering admins ability to manage EC2 instances on Dev account
 Rule: Permit
@@ -107,17 +107,17 @@ When:
   Value: 1055599884 # Dev account
 ```
 
-#### Access Controls
+### Access Controls
 Need to support the following:
 * Platform Access - Is this user blocked from the platform entirely or can they access it? (IdP-level and/or VPC/firewall check)
 * Service/App Basic Access - Is this user allowed to access this service/application, like the Product Catalog, Shipping Admin Site, etc.? (Service-App level check or one level upstream, RBAC)
 * Service/App Capabilities - What exactly is the user allowed to do once inside of the Product Catalog or Shipping Admin Site? (App-level check, ABAC)
 * Data Access - Can a user access all data on a resource, only the data it owns, etc.? (App-level check, ReBAC)
 
-### Logic
+## Logic
 We need to be able to standardize logic in a way that can be reliably imported into various contexts. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
-### Example: The Sonic Problem
+## Example: The Sonic Problem
 A great example is what we might call The Sonic Problem. The drive-in restaurant once offered "half price burgers on Tuesday nights through the mobile app." This promotional offer offers layers of business and technical complexity:
 1. **Half price** - Half of what price? We could assume half of the standard price, but is that different in each state?
 2. **Burger** - What is a burger versus a sandwich? Does this apply to meals or only entrees?
@@ -188,7 +188,7 @@ class Entree < ApplicationRecord
 end
 ```
 
-### Example: Gilded Rose Kata
+## Example: Gilded Rose Kata
 The [Gilded Rose Kata](https://github.com/emilybache/GildedRose-Refactoring-Kata/tree/main) is a well-known refactoring exercise. Given a markdown specification and starting code with deeply nested conditionals, the idea is to get the code under test and then refactor it. Here's the specification:
 ```
 ======================================
