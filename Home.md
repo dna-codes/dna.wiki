@@ -4,6 +4,8 @@ In the human body, DNA functions as a set of instructions for development and fu
 ## Introduction
 DNA may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define business and application logic in a specification (written in JSON/YAML) that can be imported into almost any programming environment. 
 
+![How DNA Works](https://dna.codes/assets/dna-flow-bc1a3d6feb09e3a57f5c96f64a9ec2ecaa2f4325a3876bfcc8d2b7f5ccb0f787.png)
+
 ### Objective
 Here are the problems DNA aims to solve:
 1. **Domain Drift** - Microservices and monoliths alike struggle from disparate object representations and scattered logic and policies.
