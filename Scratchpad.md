@@ -1,7 +1,28 @@
 # Scratchpad
 This page describes potential future functionality...
 
-### Application
+## Domain
+### Actions
+Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
+* **Module** - A collection of actions but no instances
+* **Class** - Like a module (has actions) but can also generate actions on instances
+* **Instance** - Actions for an instance of an object
+
+#### Conventions
+The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
+
+`ChangeProductPrice` - A method for modifying the price of a specific product
+
+`NavigateToProductsPage` - A link that routes to the Products page (WebUI)
+
+The above action titles are pretty descriptive, but even more specificity enhances our ability to automate action functionality:
+
+`SetProductStatusToOutOfStock` - Scopes changes on a product's status attribute to "out of stock"
+
+`NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
+
+
+## Application
 ```yaml
 WebUI:
   Routes: { Path, Type, Title }
@@ -10,7 +31,7 @@ API:
 Storage:
 ```
 
-### Infrastructure
+## Infrastructure
 The infrastructure piece of DNA contains the following:
 * Environments
 * Services
