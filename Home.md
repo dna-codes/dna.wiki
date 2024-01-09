@@ -1,15 +1,19 @@
 # Declarative Notation for Applications (DNA)
 In the human body, DNA functions as a set of instructions for development and functioning. This project aims to do the same for software applications. Declarative Notation for Applications (DNA) is designed to be a set of _portable, language-agnostic, structured set of instructions_ for building software.
 
-Here's a small snippet describing a Product object in an ecommerce context:
+Here's a small snippet that describes an Article object:
 
 ```yaml
 DNA:
   Objects:
-    Product:
-      Name!: String
-      Description: String
-      Price: Number
+    Article:
+      Properties:
+        Title:
+          Description: A Blog Post
+          DataType: String
+        Published: Boolean
+        DatePublished: Date
+    ...
 ```
 
 # Introduction
@@ -45,64 +49,45 @@ DNA aims to describe the business domain that applications support. It is made u
 ## Objects
 Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). Objects on their own are quite simple, as they are often used as a parent or grouping mechanism for Properties. 
 
-Here's a simple example of an `Article` with a description:
-```yaml
-Article:
-  Description: A blog post
-  Properties: ...
-```
+Objects are quite simple, using a Name/Key and an optional description (as a comment).
 
 ## Properties
-A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties can be expressed in two forms: basic and full. 
+A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties typically contain a Name/Key, a Data Type, and an optional comment (for descriptive purposes).
 
-### Basic Form
-Basic form looks a lot like GraphQL or TypeScript, encapsulating the property name, the data type, and required/optional in one line:
-
-```yaml
-Title!: String
-Description?: String
-DatePublished: Date
-```
-
-### Full Form
-Full form extends property definitions to include a description, format, and constraints
+Here's an example using the `Article` object:
 
 ```yaml
-Title:
-  DataType: String
-  Required: True
-  Description: The title of an article
-  Constraints:
-    MaxCharacters: 25
-    AllowedCharacters: /regex/
+Article: # a blog post
+  Title: String
+  Description: String
+  Published: Boolean
+  DatePublished: Date
 ```
 
-Given the `Article` object, here is an example with properties (in basic form):
-
-```yaml
-Article:
-  Description: A blog post
-  Properties:
-    Title!: String
-    Description?: String
-    DatePublished: Date
-```
+Note: Constraints (like `Required` or `maxLength`) and Relationship declarations are reserved for using objects in specific contexts (e.g. Schemas or Actions).
 
 ## Schemas
-Schemas are typically used (in their serialized forms) in APIs and Events, and they are unique combination of objects and properties. Property definitions within them can be in basic or full form.
+Schemas are typically used (in their serialized forms) in APIs and Events, and they are unique combination of objects and properties. Property definitions can include constraints and relationships.
 
 ```yaml
 Schema:
   Name: ArticlePublished
   Version: 1.0
   Properties:
-    Title!: String
+    Title: String!
     DatePublished: Date
     Authors: [Author]
   Objects:
     Author:
-      Id!: Integer
-      Name!: String
+      Id: Integer!
+      Name: String!
+```
+
+### Constraints
+Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). When they are, the specification must be 
+```yaml
+Required: True|False
+
 ```
 
 ## Policies
