@@ -28,7 +28,7 @@ DNA may be best described as Configuration-as-Code or Specification-as-Code. Eng
 ## How It Works
 DNA can be defined by hand (in YAML files), through a UI ([DNA App](https://dna.codes/)), or GenAI (agents/LLMs/GPTs). Then it can be loaded into language parsers or a GenAI flow and used to generate code, documentation, etc.
 
-![How DNA Works](https://www.dna.codes/assets/dna-flow-297bd3dde336fdda2baebdfbad44afca6a89b50ec39480492761ddd67c7b0457.png)
+![How DNA Works](https://www.dna.codes/assets/dna-flow-c19a4cf40fc47fab31b0d0253685278ec11a84b38ebe17d71ef68bf10cdd72e3.png)
 
 ## Objective
 Here are the problems DNA aims to solve:
