@@ -129,10 +129,28 @@ Schema:
 ```
 
 ### Constraints
-Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). When they are, the specification must be 
+Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). Types of constraints include the following:
+
 ```yaml
 Required: True|False
 
+# String data type
+MinLength: Integer # e.g. 5
+MaxLength: Integer # e.g. 30
+RegexMatch: /regex/ # e.g. email validation
+
+# Integer data type
+MinInteger: Integer # e.g. 0
+MaxInteger: Integer # e.g. 999
+
+# Boolean data type
+BooleanConstraint: True|False
+
+# Date data type
+DateFormat: String # e.g. YYYY-MM-DD
+
+# Time data type
+TimeFormat: Integer # e.g. 1672819200
 ```
 
 ## Policies
