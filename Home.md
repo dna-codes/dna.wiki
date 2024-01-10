@@ -97,7 +97,7 @@ Objects are quite simple, using a Name/Key and an optional description (as a com
 ## Properties
 A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties typically contain a Name/Key, a Data Type, and an optional comment (for descriptive purposes).
 
-Here's an example using the `Article` object:
+Here's an example (in basic form) using the `Article` object:
 
 ```yaml
 Article: # a blog post
@@ -107,7 +107,54 @@ Article: # a blog post
   DatePublished: Date
 ```
 
-Note: Constraints (like `Required` or `maxLength`) and Relationship declarations are reserved for using objects in specific contexts (e.g. Schemas or Actions).
+### Data Types
+...
+
+### Constraints
+Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). Types of constraints include the following:
+
+```yaml
+Required: True|False
+
+# String data type
+MinLength: Integer # e.g. 5
+MaxLength: Integer # e.g. 30
+RegexMatch: /regex/ # e.g. email validation
+
+# Integer data type
+MinInteger: Integer # e.g. 0
+MaxInteger: Integer # e.g. 999
+
+# Number data type
+MinNumber: Number # e.g. 15.5
+MaxNumber: Number # e.g. 99.9
+
+# Boolean data type
+BooleanConstraint: True|False
+
+# Date data type
+DateFormat: String # e.g. YYYY-MM-DD
+
+# Time data type
+TimeFormat: Integer # e.g. 1672819200
+```
+
+In expanded form, here are some examples of constraints:
+
+```yaml
+Article:
+  Title:
+    DataType: String
+    Required: True
+    MaxLength: 30
+  Description: String
+  Published: Boolean
+  DatePublished:
+    DataType: Date
+    DateFormat: YYYY-MM-DD
+```
+
+> :warning: **if **
 
 ## Schemas
 Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object from the DNA Spec.
@@ -127,31 +174,6 @@ Schemas:
         BooleanConstraint: True # "Published" must be true
       TimeStamp: Date
       Authors: [Author] # object on DNA spec
-```
-
-### Constraints
-Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). Types of constraints include the following:
-
-```yaml
-Required: True|False
-
-# String data type
-MinLength: Integer # e.g. 5
-MaxLength: Integer # e.g. 30
-RegexMatch: /regex/ # e.g. email validation
-
-# Integer data type
-MinInteger: Integer # e.g. 0
-MaxInteger: Integer # e.g. 999
-
-# Boolean data type
-BooleanConstraint: True|False
-
-# Date data type
-DateFormat: String # e.g. YYYY-MM-DD
-
-# Time data type
-TimeFormat: Integer # e.g. 1672819200
 ```
 
 ## Policies
