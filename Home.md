@@ -20,9 +20,9 @@ DNA:
 DNA may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define business and application logic in a specification (written in JSON/YAML) that can be imported into almost any programming environment. DNA can be used in traditional contexts and is apt for the emerging Generative AI space as well.
 
 ## Use Cases
-* **Code/App Generation** - Generate code from a DNA spec in any programming language. Use DNA with AI agents to generate applications.
+* **Code/App Generation** - Generate code from a DNA spec in any programming language. Use DNA with AI agents to generate full applications.
 * **Shared Object/Schema Library** - Create and share objects/schemas across the frontend and backend or across microservices.
-* **Documentation Generation** - 
+* **Documentation Generation** - Leverage DNA to create documentation of business logic in plain text (for wikis), markdown, or images (for diagrams). 
 * **App Modernization** - Use DNA to extract domain logic out of legacy apps so they can be modernized.
 
 ## How It Works
