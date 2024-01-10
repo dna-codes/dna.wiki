@@ -115,17 +115,18 @@ Schemas are typically used in APIs and Events, and they are unique combination o
 Here's an example of an `ArticlePublished` schema:
 
 ```yaml
-Schema:
-  Name: ArticlePublished
-  Version: 1.0
-  Properties:
-    Title: String! # required property
-    DatePublished: Date
-    Published:
-      DataType: Boolean
-      BooleanConstraint: True # "Published" must be true
-    TimeStamp: Date
-    Authors: [Author] # object on DNA spec
+Schemas:
+  ArticlePublished:
+    Description: An article that has been published
+    Version: 1.0
+    Properties:
+      Title: String! # required property
+      DatePublished: Date
+      Published:
+        DataType: Boolean
+        BooleanConstraint: True # "Published" must be true
+      TimeStamp: Date
+      Authors: [Author] # object on DNA spec
 ```
 
 ### Constraints
