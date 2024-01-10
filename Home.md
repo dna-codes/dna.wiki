@@ -110,7 +110,7 @@ Article: # a blog post
 Note: Constraints (like `Required` or `maxLength`) and Relationship declarations are reserved for using objects in specific contexts (e.g. Schemas or Actions).
 
 ## Schemas
-Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema, reference an object with the schema, or reference an object in the broader DNA spec.
+Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object on the schema.
 
 ```yaml
 Schema:
@@ -121,12 +121,15 @@ Schema:
     DatePublished: Article.DatePublished
     Published: Article.Published
     TimeStamp: Date # isolated property
-    Authors: [Author] # DNA spec object
+    Authors: [Author]
   Objects:
     Article:
       Title: String!
       DatePublished: Date
       Published: Boolean
+    Author:
+      Name: String!
+      ProfileImageURL: String
 ```
 
 ### Constraints
