@@ -110,7 +110,7 @@ Article: # a blog post
 Note: Constraints (like `Required` or `maxLength`) and Relationship declarations are reserved for using objects in specific contexts (e.g. Schemas or Actions).
 
 ## Schemas
-Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object on the schema.
+Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object from the DNA Spec.
 
 Here's an example of an `ArticlePublished` schema:
 
@@ -119,19 +119,13 @@ Schema:
   Name: ArticlePublished
   Version: 1.0
   Properties:
-    Title: Article.Title # uses local object
-    DatePublished: Article.DatePublished
-    Published: Article.Published
-    TimeStamp: Date # isolated property
-    Authors: [Author]
-  Objects:
-    Article:
-      Title: String!
-      DatePublished: Date
-      Published: Boolean
-    Author:
-      Name: String!
-      ProfileImageURL: String
+    Title: String! # required property
+    DatePublished: Date
+    Published:
+      DataType: Boolean
+      BooleanConstraint: True # "Published" must be true
+    TimeStamp: Date
+    Authors: [Author] # object on DNA spec
 ```
 
 ### Constraints
