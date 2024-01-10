@@ -112,10 +112,12 @@ Note: Constraints (like `Required` or `maxLength`) and Relationship declarations
 ## Schemas
 Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object on the schema.
 
+Here's an example of an `ArticlePublished` schema:
+
 ```yaml
 Schema:
-  Name: String # e.g. ArticlePublished
-  Version: Number # e.g. 1.0
+  Name: ArticlePublished
+  Version: 1.0
   Properties:
     Title: Article.Title # uses local object
     DatePublished: Article.DatePublished
