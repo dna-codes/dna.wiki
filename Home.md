@@ -57,7 +57,7 @@ Article:
   Title: String! # a required field
   Published: Boolean
   PublishedDate: Date
-  Comments: [Comment] # a Comment array
+  Comments: [Comment] # a Comment array, one-to-many
 ```
 
 ### Expanded
@@ -110,20 +110,23 @@ Article: # a blog post
 Note: Constraints (like `Required` or `maxLength`) and Relationship declarations are reserved for using objects in specific contexts (e.g. Schemas or Actions).
 
 ## Schemas
-Schemas are typically used (in their serialized forms) in APIs and Events, and they are unique combination of objects and properties. Property definitions can include constraints and relationships.
+Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema, reference an object with the schema, or reference an object in the broader DNA spec.
 
 ```yaml
 Schema:
-  Name: ArticlePublished
-  Version: 1.0
+  Name: String # e.g. ArticlePublished
+  Version: Number # e.g. 1.0
   Properties:
-    Title: String!
-    DatePublished: Date
-    Authors: [Author]
+    Title: Article.Title # uses local object
+    DatePublished: Article.DatePublished
+    Published: Article.Published
+    TimeStamp: Date # isolated property
+    Authors: [Author] # DNA spec object
   Objects:
-    Author:
-      Id: Integer!
-      Name: String!
+    Article:
+      Title: String!
+      DatePublished: Date
+      Published: Boolean
 ```
 
 ### Constraints
