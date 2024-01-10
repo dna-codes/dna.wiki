@@ -7,12 +7,12 @@ Here's a small snippet that describes an Article object:
 DNA:
   Objects:
     Article:
-      Properties:
-        Title:
-          Description: A Blog Post
-          DataType: String
-        Published: Boolean
-        DatePublished: Date
+      Title:
+        Description: The title of a blog post
+        DataType: String
+        MaxLength: 30
+      Published: Boolean
+      DatePublished: Date
     ...
 ```
 
@@ -36,6 +36,42 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 
 ## Scope
 At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
+
+## Usage (Basic and Expanded)
+DNA specs can be written in Basic or Expanded form. At any given place in defining DNA, you can switch between the two.
+
+### Basic
+Basic form is concise, but the tradeoff is that with Objects, for example, you're limited to this syntax: `PropertyName: DataType`.
+
+```yaml
+Article:
+  Title: String! # a required field
+  Published: Boolean
+  PublishedDate: Date
+  Comments: [Comment] # a Comment array
+```
+
+### Expanded
+Expanded form is much more flexible and allows for the addition of a description and constraints (like `MaxLength`).
+
+```yaml
+Article:
+  Description: A blog Post
+  Properties:
+    Title:
+      Description: The title of a blog post
+      DataType: String
+      Required: True
+      MaxLength: 30
+    Published:
+      DataType: Boolean
+    PublishedDate:
+      DataType: Date
+    Comments:
+      DataType: Array
+      DataItemType: Comment
+     
+```
 
 # Domain
 DNA aims to describe the business domain that applications support. It is made up of the following:
