@@ -38,10 +38,10 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
 
 ## Usage (Basic and Expanded)
-DNA specs can be written in Basic or Expanded form. At any given place in defining DNA, you can switch between the two.
+DNA specs can be written in Basic or Expanded form. You can switch between the two as needed.
 
 ### Basic
-Basic form is concise, but the tradeoff is that with Objects, for example, you're limited to this syntax: `PropertyName: DataType`.
+Basic form is concise, simplifying Objects, for example, down to this: `PropertyName: DataType`.
 
 ```yaml
 Article:
