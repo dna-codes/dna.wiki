@@ -41,7 +41,7 @@ At some point in the future, DNA may cover application and infrastructure instru
 DNA specs can be written in Basic or Expanded form. You can switch between the two as needed.
 
 ### Basic
-Basic form is concise, simplifying Objects, for example, down to this: `PropertyName: DataType`.
+Basic form is concise, simplifying Objects, for example, down to merely a set of Properties in this format: `PropertyName: DataType`.
 
 ```yaml
 Article:
@@ -63,10 +63,8 @@ Article:
       DataType: String
       Required: True
       MaxLength: 30
-    Published:
-      DataType: Boolean
-    PublishedDate:
-      DataType: Date
+    Published: Boolean # basic form
+    PublishedDate: Date # basic form
     Comments:
       DataType: Array
       DataItemType: Comment
