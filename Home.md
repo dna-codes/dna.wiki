@@ -108,7 +108,12 @@ Article: # a blog post
 ```
 
 ### Data Types
-...
+* `String`
+* `Integer` - Reserved for integers, no floats/decimals
+* `Number` - Floats/decimals
+* `Boolean`
+* `Date` - Only date (no time)
+* `DateTime` - Date, including Time
 
 ### Constraints
 Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). Types of constraints include the following:
@@ -154,7 +159,7 @@ Article:
     DateFormat: YYYY-MM-DD
 ```
 
-> :warning: **if **
+> :warning: Use constraints wisely. A `DateFormat`, for example, may be desirable in a UI or schema context but not in a data storage context. A property may also be `Required` in one context and not in another. When in doubt, error in the side of including constraints in context-specific Schemas or Actions rather than Objects.
 
 ## Schemas
 Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object from the DNA Spec.
