@@ -138,29 +138,33 @@ Article: # a blog post
 Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). Types of constraints include the following:
 
 ```yaml
+# All data types
 Required: True|False
 
 # String data type
-MinLength: Integer # e.g. 5
-MaxLength: Integer # e.g. 30
-RegexMatch: /regex/ # e.g. email validation
+StringMinLength: Integer # e.g. 5
+StringMaxLength: Integer # e.g. 30
+StringPattern: /regex/ # e.g. email validation
 
 # Integer data type
-MinInteger: Integer # e.g. 0
-MaxInteger: Integer # e.g. 999
+IntegerMinimum: Integer # e.g. 0
+IntegerMaximum: Integer # e.g. 999
 
 # Number data type
-MinNumber: Number # e.g. 15.5
-MaxNumber: Number # e.g. 99.9
+NumberMinimum: Number # e.g. 15.5
+NumberMaximum: Number # e.g. 99.9
 
 # Boolean data type
-BooleanConstraint: True|False
+BooleanEquals: True|False # e.g. for ArticlePublished, must be True
 
 # Date data type
-DateFormat: String # e.g. YYYY-MM-DD
+DateMinimum: String # must match DateFormat or default YYYY-MM-DD
+DateMaximum: String # must match DateFormat or default YYYY-MM-DD
+DateFormat: String # e.g. YYYY-MM-DD (default)
 
-# Time data type
-TimeFormat: Integer # e.g. 1672819200
+# DateTime data type
+
+DateTimeFormat: Integer # e.g. 1672819200
 ```
 
 In expanded form, here are some examples of constraints:
