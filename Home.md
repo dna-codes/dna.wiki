@@ -157,14 +157,13 @@ NumberMaximum: Number # e.g. 99.9
 # Boolean data type
 BooleanEquals: True|False # e.g. for ArticlePublished, must be True
 
-# Date data type
+# Date data type (not supported in v1.0)
 DateMinimum: String # must match DateFormat or default YYYY-MM-DD
 DateMaximum: String # must match DateFormat or default YYYY-MM-DD
 DateFormat: String # e.g. YYYY-MM-DD (default)
 
-# DateTime data type
-
-DateTimeFormat: Integer # e.g. 1672819200
+# DateTime data type (not supported in v1.0)
+DateTimeFormat: String # e.g. ISO-8601
 ```
 
 In expanded form, here are some examples of constraints:
