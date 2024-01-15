@@ -200,7 +200,7 @@ CompleteOrder: ...
 ```
 
 #### Event
-Events describe something that _was done_ in the system. It is like declarative in human language. This usually follows this pattern: `[Noun][Past Tense Verb]`.
+Events describe something that _was done_ in the system. It is like declarative (re: the past) in human language. This usually follows this pattern: `[Noun][Past Tense Verb]`.
 
 ```yaml
 ArticlePublished: ...
