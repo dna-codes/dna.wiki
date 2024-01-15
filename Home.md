@@ -37,10 +37,14 @@ DNA can be defined by hand (in YAML files), through a UI ([DNA App](https://dna.
 ## Scope
 At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
 
-## Usage (Basic and Expanded)
+## Usage
+There are a few key things to keep in mind when defining DNA:
+1. Basic & Expanded Form
+2. Conventions
+
+### Basic & Expanded Forms
 DNA specs can be written in Basic or Expanded form. You can switch between the two as needed.
 
-### Basic
 Basic form is concise, simplifying Objects, for example, down to merely a set of Properties in this format: `PropertyName: DataType`.
 
 ```yaml
@@ -51,8 +55,7 @@ Article:
   Comments: [Comment] # a Comment array, one-to-many
 ```
 
-### Expanded
-Expanded form is much more flexible and allows for the addition of a description and constraints (like `MaxLength`).
+Expanded form is much more flexible and allows for the addition of a description and constraints (like `MaxLength`). You can also use basic form with expanded DNA.
 
 ```yaml
 Article:
@@ -71,19 +74,43 @@ Article:
      
 ```
 
-# Domain
+### Conventions
+
+#### Title/Pascal Case
+For readability and preservation of business/operational names and titles, as well as flexibility in parsing/translating to target programming languages, DNA uses Title/Pascal case. 
+
+#### YAML vs JSON
+YAML was chosen over JSON due to its readability and simplicity in expressing DNA instructions. However, YAML and JSON are almost completely interchangeable, so DNA can be converted to JSON as needed.
+
+# Specification
 DNA aims to describe the business domain that applications support. It is made up of the following:
-* Objects
-* Properties
-* Schemas
+* Objects (v1.0)
+* Properties (v1.0)
+* Schemas (v1.0)
 * Actions
 * Policies
 * Logic
 
 ## Objects
-Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). Objects on their own are quite simple, as they are often used as a parent or grouping mechanism for Properties. 
+Objects are the key nouns of the domain, like Products and Orders (eCommerce), Articles (blogging), or Loan (lending). Objects on their own are quite simple, as they are often used as a parent or grouping mechanism for Properties.
 
-Objects are quite simple, using a Name/Key and an optional description (as a comment).
+Objects can be expressed in basic or expanded form. 
+
+```yaml
+# basic
+Article:
+  Title: String
+  Published: Boolean
+  ...
+
+# expanded
+Article:
+  Description: A blog Post
+  Properties:
+    Title: String
+    Published: Boolean
+    ...
+```
 
 ## Properties
 A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties typically contain a Name/Key, a Data Type, and an optional comment (for descriptive purposes).
