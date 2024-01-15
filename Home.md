@@ -1,14 +1,14 @@
 # Declarative Notation for Applications (DNA)
-In the human body, DNA functions as a set of instructions for development and functioning. This project aims to do the same for software applications. Declarative Notation for Applications (DNA) is designed to be a set of _portable, language-agnostic, structured set of instructions_ for building software.
+In the human body, DNA functions as a set of instructions for development and functioning. This project aims to do the same for software applications. **Declarative Notation for Applications (DNA)** is designed to be a set of _portable, language-agnostic, structured set of instructions_ for building software.
 
-Here's a small snippet that describes an ArticlePublished schema:
+Here's a small snippet that describes an `ArticlePublished` schema:
 
 ```yaml
 DNA:
   Schemas:
     ArticlePublished:
       Description: Article is marked as published
-      Version: 1.0
+      Version: 1.1
       Properties:
         Title:
           Description: The title of a blog post
@@ -23,6 +23,7 @@ DNA:
 DNA may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define business and application logic in a specification (written in JSON/YAML) that can be imported into almost any programming environment. DNA can be used in traditional contexts and is apt for the emerging Generative AI space as well.
 
 ## Use Cases
+* **Defining Business Logic** - DNA provides a clear structure for expressing business logic and forms a bridge between product requirements and code.
 * **Code/App Generation** - Generate code from a DNA spec in any programming language. Use DNA with AI agents to generate full applications.
 * **Shared Object/Schema Library** - Create and share objects/schemas across the frontend and backend or across microservices.
 * **Documentation Generation** - Leverage DNA to create documentation of business logic in plain text (for wikis), markdown, or images (for diagrams). 
