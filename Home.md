@@ -1,18 +1,21 @@
 # Declarative Notation for Applications (DNA)
 In the human body, DNA functions as a set of instructions for development and functioning. This project aims to do the same for software applications. Declarative Notation for Applications (DNA) is designed to be a set of _portable, language-agnostic, structured set of instructions_ for building software.
 
-Here's a small snippet that describes an Article object:
+Here's a small snippet that describes an ArticlePublished schema:
 
 ```yaml
 DNA:
-  Objects:
-    Article:
-      Title:
-        Description: The title of a blog post
-        DataType: String
-        MaxLength: 30
-      Published: Boolean
-      DatePublished: Date
+  Schemas:
+    ArticlePublished:
+      Description: Article is marked as published
+      Version: 1.0
+      Properties:
+        Title:
+          Description: The title of a blog post
+          DataType: String
+          MaxLength: 30
+        Published: Boolean
+        DatePublished: Date
     ...
 ```
 
@@ -29,19 +32,6 @@ DNA may be best described as Configuration-as-Code or Specification-as-Code. Eng
 DNA can be defined by hand (in YAML files), through a UI ([DNA App](https://dna.codes/)), or GenAI (agents/LLMs/GPTs). Then it can be loaded into language parsers or a GenAI flow and used to generate code, documentation, etc.
 
 ![How DNA Works](https://www.dna.codes/assets/dna-flow-c19a4cf40fc47fab31b0d0253685278ec11a84b38ebe17d71ef68bf10cdd72e3.png)
-
-## Objective
-Here are the problems DNA aims to solve:
-1. **Domain Drift** - Microservices and monoliths alike struggle from disparate object representations and scattered logic and policies.
-2. **Language/Framework Lock-in** - Legacy systems that hide business logic in code, preventing organizations from easily transitioning to new technologies.
-3. **Troubling Tech Debt** - It often only takes a few months (sometimes even weeks) for a new application to reach troubling levels of technical debt. 
-
-These problems, when experienced together, result in software that is _slow to develop, expensive to maintain, and difficult to modify_. It causes feature development to stall, engineers to burnout, and businesses to bleed money.
-
-Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
-1. **Clean Code** - DNA configuration is clean and clear, separating concerns effectively. It is both simple and extensible.
-2. **Lasting Legacy** - With business logic in standardized DNA specs that are independent of any technical solution, there's no more lock-in to legacy applications.
-3. **AI Assist** - Generation of code, documentation, tests, and even full-blown applications are possible with the guidance and standardization of a DNA spec.
 
 ## Scope
 At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
