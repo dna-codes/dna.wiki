@@ -184,21 +184,54 @@ Article:
 > :warning: Use constraints wisely. A `DateFormat`, for example, may be desirable in a UI or schema context but not in a data storage context. A property may also be `Required` in one context and not in another. When in doubt, err on the side of including constraints in context-specific Schemas or Actions rather than Objects.
 
 ## Schemas
-Schemas are typically used in APIs and Events, and they are unique combination of objects and properties. Properties can be isolated to the schema or reference an object from the DNA Spec.
+Schemas are typically used in APIs and Events, and they are essentially a unique combination of Properties for a particular use case. 
 
+### Naming
+The schema name is critical for expressing business functionality and must be unique. In general, schemas (and therefore schema names) represent a **command** or **event**.
+
+**Command**
+A command describes something to _be done_ in the system. It parallels the imperative in human language. The typical format is `[Verb][Noun]` in the present tense.
+
+```yaml
+GetArticle: ...
+PublishArticle: ...
+SendEmail: ...
+CompleteOrder: ...
+```
+
+**Event**
+Events describe something that _was done_ in the system. It is like declarative in human language. This usually follows this pattern: `[Noun][Past Tense Verb]`.
+
+```yaml
+ArticlePublished: ...
+EmailSent: ...
+OrderCompleted: ...
+```
+
+### Attributes
+Schemas include the following top-level attributes:
+* `Description` - A simple description of the schema
+* `Version` - Semantic version (only `[Major].[Minor]`)
+
+```yaml
+ArticlePublished:
+  Description: String
+  Version: 1.0
+```
+
+### Examples
 Here's an example of an `ArticlePublished` schema:
 
 ```yaml
-Schemas:
-  ArticlePublished:
-    Description: An article that has been published
-    Version: 1.0
-    Properties:
-      Title: String! # required property
-      DatePublished: Date
-      Published:
-        DataType: Boolean
-        BooleanConstraint: True # "Published" must be true
-      TimeStamp: Date
-      Authors: [Author] # object on DNA spec
+ArticlePublished:
+  Description: An article that has been published
+  Version: 1.0
+  Properties:
+    Title: String! # required property
+    DatePublished: Date
+    Published:
+      DataType: Boolean
+      BooleanEquals: True # "Published" must be true
+    TimeStamp: Date
+    Authors: [Author] # object on DNA spec
 ```
