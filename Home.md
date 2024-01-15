@@ -189,7 +189,7 @@ Schemas are typically used in APIs and Events, and they are essentially a unique
 ### Naming
 The schema name is critical for expressing business functionality and must be unique. In general, schemas (and therefore schema names) represent a **command** or **event**.
 
-**Command**
+#### Command
 A command describes something to _be done_ in the system. It parallels the imperative in human language. The typical format is `[Verb][Noun]` in the present tense.
 
 ```yaml
@@ -199,7 +199,7 @@ SendEmail: ...
 CompleteOrder: ...
 ```
 
-**Event**
+#### Event
 Events describe something that _was done_ in the system. It is like declarative in human language. This usually follows this pattern: `[Noun][Past Tense Verb]`.
 
 ```yaml
