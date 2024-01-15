@@ -22,13 +22,6 @@ DNA:
 # Introduction
 DNA may be best described as Configuration-as-Code or Specification-as-Code. Engineering teams define business and application logic in a specification (written in JSON/YAML) that can be imported into almost any programming environment. DNA can be used in traditional contexts and is apt for the emerging Generative AI space as well.
 
-## Use Cases
-* **Defining Business Logic** - DNA provides a clear structure for expressing business logic and forms a bridge between product requirements and code.
-* **Code/App Generation** - Generate code from a DNA spec in any programming language. Use DNA with AI agents to generate full applications.
-* **Shared Object/Schema Library** - Create and share objects/schemas across the frontend and backend or across microservices.
-* **Documentation Generation** - Leverage DNA to create documentation of business logic in plain text (for wikis), markdown, or images (for diagrams). 
-* **App Modernization** - Use DNA to extract domain logic out of legacy apps so they can be modernized.
-
 ## How It Works
 DNA can be defined by hand (in YAML files), through a UI ([DNA App](https://dna.codes/)), or GenAI (agents/LLMs/GPTs). Then it can be loaded into language parsers or a GenAI flow and used to generate code, documentation, etc.
 
@@ -36,6 +29,13 @@ DNA can be defined by hand (in YAML files), through a UI ([DNA App](https://dna.
 
 ## Scope
 At some point in the future, DNA may cover application and infrastructure instructions. For now, it is focused on the core purpose of describing domain logic.
+
+## Use Cases
+* **Defining Business Logic** - DNA provides a clear structure for expressing business logic and forms a bridge between product requirements and code.
+* **Code/App Generation** - Generate code from a DNA spec in any programming language. Use DNA with AI agents to generate full applications.
+* **Shared Object/Schema Library** - Create and share objects/schemas across the frontend and backend or across microservices.
+* **Documentation Generation** - Leverage DNA to create documentation of business logic in plain text (for wikis), markdown, or images (for diagrams). 
+* **App Modernization** - Use DNA to extract domain logic out of legacy apps so they can be modernized.
 
 ## Usage
 There are a few key things to keep in mind when defining DNA:
