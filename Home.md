@@ -39,6 +39,7 @@ At some point in the future, DNA may cover application and infrastructure instru
 
 ## Usage
 There are a few key things to keep in mind when defining DNA:
+
 1. Basic & Expanded Form
 2. Conventions
 
