@@ -12,7 +12,7 @@ DNA:
       Properties:
         Title:
           Description: The title of a blog post
-          DataType: String
+          PropertyType: String
           MaxLength: 30
         Published: Boolean
         DatePublished: Date
@@ -46,7 +46,7 @@ There are a few key things to keep in mind when defining DNA:
 ### Basic & Expanded Forms
 DNA specs can be written in Basic or Expanded form. You can switch between the two as needed.
 
-Basic form is concise, simplifying Objects, for example, down to merely a set of Properties in this format: `PropertyName: DataType`.
+Basic form is concise, simplifying Objects, for example, down to merely a set of Properties in this format: `PropertyName: PropertyType`.
 
 ```yaml
 Article:
@@ -64,13 +64,13 @@ Article:
   Properties:
     Title:
       Description: The title of a blog post
-      DataType: String
+      PropertyType: String
       Required: True
       MaxLength: 30
     Published: Boolean # basic form
     PublishedDate: Date # basic form
     Comments:
-      DataType: Array
+      PropertyType: Array
       DataItemType: Comment
      
 ```
@@ -114,7 +114,7 @@ Article:
 ```
 
 ## Properties
-A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties typically contain a Name/Key, a Data Type, and an optional comment (for descriptive purposes).
+A `Property`, also referred to as "attribute" or "field" in various languages/frameworks, describes particular traits of an `Object` or `Schema`. Properties typically contain a Name/Key, a Property Type, and an optional comment (for descriptive purposes).
 
 Here's an example (in basic form) using the `Article` object:
 
@@ -126,43 +126,70 @@ Article: # a blog post
   DatePublished: Date
 ```
 
-### Data Types
+### Property Types
+These are the available property types:
 * `String`
-* `Integer` - Reserved for integers, no floats/decimals
-* `Number` - Floats/decimals
-* `Boolean`
-* `Date` - Only date (no time)
-* `DateTime` - Date, including Time
+* `Integer` - reserved for integers, no floats/decimals
+* `Number` - floats/decimals
+* `Boolean` - `True` or `False` only
+* `Array` - a list of values or properties
+* `Object` - a nested collection of properties
+
+All of these can be used in Basic or Expanded form. 
+```yaml
+# basic
+Title: String               # String
+CopiesSold: Integer         # Integer
+Price: Number               # Number
+Published: Boolean          # Boolean
+AuthorNames: [String]       # Array of strings
+Payments: [Object]          # Array of objects
+EventDetail: {Id: Integer}  # Object
+
+# expanded
+Title:
+  PropertyType: String
+  StringMaxLength: 30
+...
+Authors:
+  PropertyType: Array
+  Properties:
+    FirstName: String
+    LastName: String
+Author:
+  FirstName: String
+  LastName: String
+```
 
 ### Constraints
 Constraints can be added to Properties in any context (Objects, Schemas, Actions, etc.). Types of constraints include the following:
 
 ```yaml
-# All data types
+# All property types
 Required: True|False
 
-# String data type
+# String property type
 StringMinLength: Integer # e.g. 5
 StringMaxLength: Integer # e.g. 30
 StringPattern: /regex/ # e.g. email validation
 
-# Integer data type
+# Integer property type
 IntegerMinimum: Integer # e.g. 0
 IntegerMaximum: Integer # e.g. 999
 
-# Number data type
+# Number property type
 NumberMinimum: Number # e.g. 15.5
 NumberMaximum: Number # e.g. 99.9
 
-# Boolean data type
+# Boolean property type
 BooleanEquals: True|False # e.g. for ArticlePublished, must be True
 
-# Date data type (not supported in v1.0)
+# Date property type (constraints not supported in v1.0)
 DateMinimum: String # must match DateFormat or default YYYY-MM-DD
 DateMaximum: String # must match DateFormat or default YYYY-MM-DD
 DateFormat: String # e.g. YYYY-MM-DD (default)
 
-# DateTime data type (not supported in v1.0)
+# DateTime property type (constraints not supported in v1.0)
 DateTimeFormat: String # e.g. ISO-8601
 ```
 
@@ -171,13 +198,13 @@ In expanded form, here are some examples of constraints:
 ```yaml
 Article:
   Title:
-    DataType: String
+    PropertyType: String
     Required: True
     MaxLength: 30
   Description: String
   Published: Boolean
   DatePublished:
-    DataType: Date
+    PropertyType: Date
     DateFormat: YYYY-MM-DD
 ```
 
@@ -230,7 +257,7 @@ ArticlePublished:
     Title: String! # required property
     DatePublished: Date
     Published:
-      DataType: Boolean
+      PropertyType: Boolean
       BooleanEquals: True # "Published" must be true
     TimeStamp: Date
     Authors: [Author] # object on DNA spec
