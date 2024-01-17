@@ -142,23 +142,23 @@ Title: String               # String
 CopiesSold: Integer         # Integer
 Price: Number               # Number
 Published: Boolean          # Boolean
-AuthorNames: [String]       # Array of strings
-Payments: [Object]          # Array of objects
 EventDetail: {Id: Integer}  # Object
+AuthorNames: [String]       # Array of strings
+Payments: [{Id: Integer}]   # Array of objects
 
 # expanded
-Title:
-  PropertyType: String
-  StringMaxLength: 30
-...
-Authors:
+Title:  
+  PropertyType: String      # String, but applies to Integer, Number, Boolean as well
+Author:                     # Object, with properties
+  PropertyType: Object
+  Properties:
+    FirstName: String
+    LastName: String
+Authors:                    # Array, with properties
   PropertyType: Array
   Properties:
     FirstName: String
     LastName: String
-Author:
-  FirstName: String
-  LastName: String
 ```
 
 ### Constraints
