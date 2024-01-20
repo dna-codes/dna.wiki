@@ -33,6 +33,23 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 
 `NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
 
+## Process
+A process is defined by a set of connecting tasks. When someone says "run an errand" or "use the bathroom", they're using a simple phrase to describe a multi-step process. Processes also have a basic and expanded form. (Note: call it Workflow + Steps?)
+
+```yaml
+# basic form
+PublishArticle:
+  WriteArticle: -> EditArticle
+  EditArticle: -> SubmitArticle
+  SubmitArticle: -> PublishArticle
+
+# expanded form
+PublishArticle:
+  WriteArticle:
+    Target: EditArticle
+    Description: 
+```
+
 # Policies
 ```yaml
 # Give engineering admins ability to manage EC2 instances on Dev account
