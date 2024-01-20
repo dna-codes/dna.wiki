@@ -1,7 +1,6 @@
-# Scratchpad
 This page contains notes and potential future functionality...
 
-## Objective
+# Objective
 Here are the problems DNA aims to solve:
 1. **Domain Drift** - Microservices and monoliths alike struggle from disparate object representations and scattered logic and policies.
 2. **Language/Framework Lock-in** - Legacy systems that hide business logic in code, preventing organizations from easily transitioning to new technologies.
@@ -14,14 +13,14 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 2. **Lasting Legacy** - With business logic in standardized DNA specs that are independent of any technical solution, there's no more lock-in to legacy applications.
 3. **AI Assist** - Generation of code, documentation, tests, and even full-blown applications are possible with the guidance and standardization of a DNA spec.
 
-## Domain
-### Actions
+# Domain
+## Actions
 Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
 * **Module** - A collection of actions but no instances
 * **Class** - Like a module (has actions) but can also generate actions on instances
 * **Instance** - Actions for an instance of an object
 
-#### Conventions
+### Conventions
 The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
 
 `ChangeProductPrice` - A method for modifying the price of a specific product
@@ -34,7 +33,7 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 
 `NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
 
-## Policies
+# Policies
 ```yaml
 # Give engineering admins ability to manage EC2 instances on Dev account
 Rule: Permit
@@ -47,14 +46,14 @@ When:
   Value: 1055599884 # Dev account
 ```
 
-### Access Controls
+## Access Controls
 Need to support the following:
 * Platform Access - Is this user blocked from the platform entirely or can they access it? (IdP-level and/or VPC/firewall check)
 * Service/App Basic Access - Is this user allowed to access this service/application, like the Product Catalog, Shipping Admin Site, etc.? (Service-App level check or one level upstream, RBAC)
 * Service/App Capabilities - What exactly is the user allowed to do once inside of the Product Catalog or Shipping Admin Site? (App-level check, ABAC)
 * Data Access - Can a user access all data on a resource, only the data it owns, etc.? (App-level check, ReBAC)
 
-## Logic
+# Logic
 We need to be able to standardize logic in a way that can be reliably imported into various contexts. Similar to policies, we need to support conditions (if/then) and context (variables). Additionally, we need to be able to express calculations.
 
 ## Example: The Sonic Problem
@@ -174,7 +173,7 @@ legendary item and as such its Quality is 80 and it never alters.
 There's a number of ways to express the kata in a DNA spec...
 TODO: Describe Gilded Rose in YAML
 
-## Application
+# Application
 ```yaml
 WebUI:
   Routes: { Path, Type, Title }
@@ -183,15 +182,15 @@ API:
 Storage:
 ```
 
-## Infrastructure
+# Infrastructure
 The infrastructure piece of DNA contains the following:
 * Environments
 * Services
 * Configuration
 
-## Usage
+# Usage
 
-### Process
+## Process
 Let's imagine that we'd like to create a simple server-side rendered full stack application with a product catalog, search filters, and product detail. We want it to leverage terraform IaC and have two environments, local and production (deployed on Heroku).
 
 Here is an outline of the steps we might take in composing this application:
