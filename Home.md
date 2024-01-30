@@ -50,7 +50,7 @@ Basic form is concise, simplifying Objects, for example, down to merely a set of
 
 ```yaml
 Article:
-  Title: String! # a required field
+  Title: String
   Published: Boolean
   PublishedDate: Date
   Comments: [Comment] # a Comment array, one-to-many
@@ -254,7 +254,7 @@ ArticlePublished:
   Description: An article that has been published
   Version: 1.0
   Properties:
-    Title: String! # required property
+    Title: String
     DatePublished: Date
     Published:
       PropertyType: Boolean
