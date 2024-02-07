@@ -132,6 +132,8 @@ These are the available property types:
 * `Integer` - reserved for integers, no floats/decimals
 * `Number` - floats/decimals
 * `Boolean` - `True` or `False` only
+* `Date` - Date only (no time)
+* `DateTime` - Date and Time
 * `Array` - a list of values or properties
 * `Object` - a nested collection of properties
 
@@ -259,6 +261,6 @@ ArticlePublished:
     Published:
       PropertyType: Boolean
       BooleanEquals: True # "Published" must be true
-    TimeStamp: Date
+    TimeStamp: DateTime
     Authors: [Author] # object on DNA spec
 ```
