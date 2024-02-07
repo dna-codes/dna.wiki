@@ -211,7 +211,7 @@ Article:
 > :warning: Use constraints wisely. A `DateFormat`, for example, may be desirable in a UI or schema context but not in a data storage context. A property may also be `Required` in one context and not in another. When in doubt, err on the side of including constraints in context-specific Schemas or Actions rather than Objects.
 
 ## Schemas
-Schemas are typically used in APIs and Events, and they are essentially a unique combination of Properties for a particular use case. 
+Schemas are typically used in APIs and Events, and they are essentially a unique combination of Objects and Properties for a particular use case. 
 
 ### Naming
 The schema name is critical for expressing business functionality and must be unique. In general, schemas (and therefore schema names) represent a **command** or **event**.
