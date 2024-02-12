@@ -13,7 +13,7 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 2. **Lasting Legacy** - With business logic in standardized DNA specs that are independent of any technical solution, there's no more lock-in to legacy applications.
 3. **AI Assist** - Generation of code, documentation, tests, and even full-blown applications are possible with the guidance and standardization of a DNA spec.
 
-# Full Example
+# Template
 
 ```yaml
 Actor:
