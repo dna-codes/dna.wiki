@@ -13,6 +13,44 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 2. **Lasting Legacy** - With business logic in standardized DNA specs that are independent of any technical solution, there's no more lock-in to legacy applications.
 3. **AI Assist** - Generation of code, documentation, tests, and even full-blown applications are possible with the guidance and standardization of a DNA spec.
 
+# Full Example
+
+```yaml
+Actor:
+  [ActorName]:
+    Description: [Description]
+    Type: [system, service, module/stack/function, user, or role]
+    Namespace: [Namespace]
+Actions:
+  [ActionName]:
+    Description: [Description]
+    Version: [Version]
+    Input: [schema, object, property, or scalar]
+    Process:
+      Type: [Event, Transformation, or API]
+      Resource: [ARN, URL, or Function]
+    Output: [schema, object, property, or scalar]
+Workflows:
+  [WorkflowName]:
+    Description: [Description]
+    StartingStep: [ActionName]
+    Trigger: [button, event, webhook, or previous action]
+    Steps:
+      [StepName]:
+        Type: [Task, Parallel, Choice]
+        Description: [Description]
+        Action: [ActionName]
+        Actor: [ActorName]
+        Next: [StepName]
+      [StepName]:
+        Type: [Task, Parallel, Choice]
+        Description: [Description]
+        Action: [ActionName]
+        Actor: [ActorName]
+        Next: [StepName]
+```
+
+
 # Domain
 ## Actions
 Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
@@ -33,43 +71,7 @@ The above action titles are pretty descriptive, but even more specificity enhanc
 
 `NavigateToProductsPageRecommendedAnchor` - Routes to the Recommended anchor on the Products page (WebUI)
 
-## Process
-A process is defined by a set of connecting tasks. When someone says "run an errand" or "use the bathroom", they're using a simple phrase to describe a multi-step process.
-
-Processes in basic form describe tasks (in order) through just a `Name: Description` syntax:
-
-```yaml
-WriteAndPublishArticle:
-  WriteArticle: Author writes an article
-  SendToPublisher: Author sends article to Publisher
-  PublisherSendsFeedback: Publisher sends feedback to Author
-  AuthorRevisesArticle: Author revises article
-  AuthorSendsRevisions: Author sends revisions to Publisher
-  PublisherPublishesArticle: Publisher publishes the article
-```
-
-Processes are not always linear--sometimes there's optionality build into it. In this case...[TODO]
-
-```yaml
-WriteAndPublishArticle:
-  WriteArticle: Author writes an article
-  SendToPublisher: Author sends article to Publisher
-  [TODO: Optional] PublisherSendsFeedback: Publisher sends feedback to Author
-  [TODO: Optional] AuthorRevisesArticle: Author revises article
-  [TODO: Optional] AuthorSendsRevisions: Author sends revisions to Publisher
-  PublisherPublishesArticle: Publisher publishes the article
-```
-
-## Workflow
-A workflow is primarily used for diagramming, to show movement across various steps.
-
-```yaml
-PublishArticle:
-  Author -> Publisher: Submit Article
-  Publisher -> Author: Provide Feedback
-  Author -> Publisher: Send Revised Article
-```
-
+# Workflows
 Using tools like [D2](https://d2lang.com/), we can easily generate diagrams from processes
 ```
 shape: sequence_diagram
