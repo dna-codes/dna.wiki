@@ -33,6 +33,7 @@ Actions:
 Workflows:
   [WorkflowName]:
     Description: [Description]
+    Dependencies: [WorkflowName, ActionName (array)]
     StartingStep: [ActionName]
     Trigger: [button, event, webhook, or previous action]
     Steps:
