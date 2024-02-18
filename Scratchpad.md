@@ -13,6 +13,58 @@ Leveraging DNA brings with it some long-overdue (and exciting!) solutions:
 2. **Lasting Legacy** - With business logic in standardized DNA specs that are independent of any technical solution, there's no more lock-in to legacy applications.
 3. **AI Assist** - Generation of code, documentation, tests, and even full-blown applications are possible with the guidance and standardization of a DNA spec.
 
+## Foundation (Human Language)
+Business stakeholders and product managers communicate product requirements using primarily human language. [Gherkin](https://cucumber.io/docs/gherkin/reference/) and [User Stories](https://www.atlassian.com/agile/project-management/user-stories#:~:text=Summary%3A%20A%20user%20story%20is,provide%20value%20to%20the%20customer.) aim to provide a structure or template for communicating requirements, but they lack specificity and consistency.
+
+Instead, we can appeal to grammatical concepts like _**subjects, verbs, and objects**_. Here's an example in a blog context:
+* An author (subject) submits (verb) a draft of an article (object)
+* The editor (subject) reviews (verb) the article (object)
+* The editor (subject) publishes (verb) the article (object)
+
+Here's the DNA equivalent: "Actor (subject) acts (verb) on an object"
+* Actor = Subject
+* Action = Verb
+* Object = Object
+
+Additionally, we may need the following linguistic aids:
+* with... (input)
+* involving... (process)
+* resulting in... (output)
+* when... (conditions)
+* in/on... (system)
+* with a side effect... (other actions triggered)
+* first...second...third (sequence/steps)
+
+## Functionality to Support
+The following features are necessary in order to support the majority of software requirements across a variety of industries and modalities. 
+
+**Actors**
+* Unique name
+* Type (e.g. event bus, module/stack/function, etc.)
+* Namespace (e.g. Clients::GoogleAPI)
+* Outputs --> Wiki docs, service catalog
+
+**Actions**
+* Unique name
+* Type (e.g. transformation, event publishing, etc.)
+* Allowed actors (authorization)
+* Version?
+* Outputs --> Code (functions)
+
+**Workflows**
+* Unique name
+* Steps (including action, actor, and trigger)
+* Sequence (with choice)
+* Version?
+* Outputs --> Flow diagrams, Step-by-step instructions
+
+**Schemas**
+* Unique name
+* Objects and properties
+* Keys (or should they be in the DB context?)
+* Version?
+* Outputs --> Code (classes, interfaces, etc.), Wiki docs, UML diagrams
+
 # Template
 
 ```yaml
@@ -51,15 +103,7 @@ Workflows:
         Next: [StepName]
 ```
 
-
-# Domain
-## Actions
-Actions describe the work that needs to be performed. They are driven by verbs and can exist at various levels:
-* **Module** - A collection of actions but no instances
-* **Class** - Like a module (has actions) but can also generate actions on instances
-* **Instance** - Actions for an instance of an object
-
-### Conventions
+### Naming Things
 The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
 
 `ChangeProductPrice` - A method for modifying the price of a specific product
