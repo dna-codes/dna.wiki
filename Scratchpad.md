@@ -320,12 +320,12 @@ DNA:
 # Miscellaneous Notes
 1. Specifications (Specs) - Everything in DNA--from UIs to Workflows or DB schemas--is expressed as a specification (in YAML/JSON).
 2. Schemas, Objects, and Properties
-  a. Properties are unique attributes, often associated with objects. Examples of properties: `color`, `price`, and `author_id`
-  b. Objects are a combination of properties (with optional references to other objects) that represent a noun (person, place, or thing). They have optional references to other objects (but don't include the objects themselves)
-  c. Schemas are any combination of objects and properties, including nested ones, aggregated for a specific purpose and named accordingly.
+  * Properties are unique attributes, often associated with objects. Examples of properties: `color`, `price`, and `author_id`
+  * Objects are a combination of properties (with optional references to other objects) that represent a noun (person, place, or thing). They have optional references to other objects (but don't include the objects themselves)
+  * Schemas are any combination of objects and properties, including nested ones, aggregated for a specific purpose and named accordingly.
 3. Messages & Interfaces - All interactions between frontend components, the frontend and backend, backend to backend (sync or async), and even function to function are all just messages. All of those messages have a from (source) and to (destination) and share interfaces (data contracts), and the messages can be sent within an application or from application to application.
 4. Queries, Commands, and Events
-  a. Declarative - Corresponds to Events, as it's a statement about something, like a state change. Example: `article_published`
-  b. Interrogative - Corresponds to Queries, as it asks questions. Tricky because it's typically framed as an imperative, and "query" means to query the database. Example: `is_article_published?`
-  c. Imperative - Giving commands. Example: `publish_article`
-  d. Exclamatory - High urgency in communication, like "high" priority on a queue.
+  * Declarative - Corresponds to Events, as it's a statement about something, like a state change. Example: `article_published`
+  * Interrogative - Corresponds to Queries, as it asks questions. Tricky because it's typically framed as an imperative, and "query" means to query the database. Example: `is_article_published?`
+  * Imperative - Giving commands. Example: `publish_article`
+  * Exclamatory - High urgency in communication, like "high" priority on a queue.
