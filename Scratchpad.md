@@ -103,6 +103,44 @@ Workflows:
         Next: [StepName]
 ```
 
+--- ALTERNATIVE ---
+Here's an alternative in JSON:
+
+```json
+{
+  "Actors": {
+    "Role::Customer": {
+      "Name": "Customer",
+      "Type": "Role"
+    }
+  },
+  "Resources": [{
+    "Name": "Entree",
+    "Properties": [{
+      "Name": "BasePrice",
+      "Type": "Currency"
+    }],
+    "Actions": {
+      "SetDiscountPrice": {
+        "Effect": "BasePrice * 0.5",
+        "Condition": "Date.Current.DayOfWeek = Tuesday"
+      }
+    },
+    "Relationships": [{
+      "From": "Self",
+      "To": "Meal",
+      "Value": "1-1"
+    }]
+  }],
+  "Tasks": {
+    "SetDiscountPriceOnEntree": {
+      "Actor": "Role::Customer",
+      "Action": "SetDiscountPrice"
+    }
+  }
+}
+```
+
 ### Naming Things
 The following conventions allow for seamless handling of actions: [Verb][Noun] or [Verb][Noun][Attribute]
 
