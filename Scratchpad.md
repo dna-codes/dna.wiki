@@ -114,24 +114,25 @@ Here's an alternative in JSON:
       "Type": "Role"
     }
   },
-  "Resources": [{
-    "Name": "Entree",
-    "Properties": [{
-      "Name": "BasePrice",
-      "Type": "Currency"
-    }],
-    "Actions": {
-      "SetDiscountPrice": {
-        "Effect": "BasePrice * 0.5",
-        "Condition": "Date.Current.DayOfWeek = Tuesday"
-      }
-    },
-    "Relationships": [{
-      "From": "Self",
-      "To": "Meal",
-      "Value": "1-1"
-    }]
-  }],
+  "Resources": {
+    "Entree": {
+      "Properties": [{
+        "Name": "BasePrice",
+        "Type": "Currency"
+      }],
+      "Actions": {
+        "SetDiscountPrice": {
+          "Effect": "BasePrice * 0.5",
+          "Condition": "Date.Current.DayOfWeek = Tuesday"
+        }
+      },
+      "Relationships": [{
+        "From": "Self",
+        "To": "Meal",
+        "Value": "1-1"
+      }]
+    }
+  },
   "Tasks": {
     "SetDiscountPriceOnEntree": {
       "Actor": "Role::Customer",
