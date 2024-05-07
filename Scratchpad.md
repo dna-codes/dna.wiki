@@ -122,8 +122,7 @@ Here's an alternative in JSON:
       }],
       "Actions": {
         "SetDiscountPrice": {
-          "Effect": "BasePrice * 0.5",
-          "Condition": "Date.Current.DayOfWeek = Tuesday"
+          "Effect": "BasePrice * 0.5"
         }
       },
       "Relationships": [{
