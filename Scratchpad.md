@@ -104,12 +104,12 @@ Workflows:
 ```
 
 --- ALTERNATIVE ---
-Here's an alternative in JSON:
+Here's an example (for a restaurant) of an alternative approach in JSON
 
 ```json
 {
   "Actors": {
-    "Role::Customer": {
+    "Customer": {
       "Name": "Customer",
       "Type": "Role"
     }
